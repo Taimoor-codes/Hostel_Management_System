@@ -2,6 +2,7 @@ package hostel.ui;
 
 import hostel.controllers.BillingController;
 import hostel.domain.FinancialStatement;
+import hostel.util.Session;
 import hostel.domain.User;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -155,7 +156,7 @@ public class FinancialStatementView {
 			if (month == null || year == null) {
 				return;
 			}
-			FinancialStatement fs = BillingController.generateStatement(user.getUsername(), month, year);
+			FinancialStatement fs = BillingController.generateStatement(Session.getStudentID(), month, year);
 			periodLabel.setText("Month-Year: " + fs.getMonth() + " " + fs.getYear());
 			leaveDeductionLabel.setText("-Rs. " + (int) fs.getLeaveDeduction());
 			totalLabel.setText("Rs. " + (int) fs.getTotalAmount());

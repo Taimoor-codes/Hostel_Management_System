@@ -1,87 +1,46 @@
 package hostel.domain;
 
+import java.time.LocalDate;
+
 public class LeaveRequest {
+    private String    leaveID;
+    private String    studentID;
+    private LocalDate startDate;
+    private LocalDate endDate;
+    private String    reason;
+    private String    status;   // Pending / Approved / Rejected
+    private int       duration;
+    private String    managerDecision;
 
-    private String leaveId;
-    private String studentId;
-    private String startDate;
-    private String endDate;
-    private int duration;
-    private String reason;
-    private String details;
-    private String status;
-
-    public LeaveRequest(String studentId, String startDate, String endDate, int duration, String reason, String details) {
-        this.studentId = studentId;
+    public LeaveRequest(String leaveID, String studentID,
+                        LocalDate startDate, LocalDate endDate,
+                        String reason) {
+        this.leaveID   = leaveID;
+        this.studentID = studentID;
         this.startDate = startDate;
-        this.endDate = endDate;
-        this.duration = duration;
-        this.reason = reason;
-        this.details = details;
-        this.status = "Pending";
+        this.endDate   = endDate;
+        this.reason    = reason;
+        this.status    = "Pending";
+        this.duration  = (int)(endDate.toEpochDay() - startDate.toEpochDay());
     }
 
-    public String getLeaveId() {
-        return leaveId;
-    }
+    public void updateStatus(String newStatus) { this.status = newStatus; }
 
-    public void setLeaveId(String leaveId) {
-        this.leaveId = leaveId;
-    }
+    // Original getters (some code may rely on these exact names)
+    public String    getLeaveID()         { return leaveID; }
+    public String    getStudentID()       { return studentID; }
+    public LocalDate getStartDate()       { return startDate; }
+    public LocalDate getEndDate()         { return endDate; }
+    public String    getReason()          { return reason; }
+    public String    getStatus()          { return status; }
+    public int       getDuration()        { return duration; }
+    public String    getManagerDecision() { return managerDecision; }
+    public void      setManagerDecision(String d) { this.managerDecision = d; }
 
-    public String getStudentId() {
-        return studentId;
-    }
-
-    public void setStudentId(String studentId) {
-        this.studentId = studentId;
-    }
-
-    public String getStartDate() {
-        return startDate;
-    }
-
-    public void setStartDate(String startDate) {
-        this.startDate = startDate;
-    }
-
-    public String getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(String endDate) {
-        this.endDate = endDate;
-    }
-
-    public int getDuration() {
-        return duration;
-    }
-
-    public void setDuration(int duration) {
-        this.duration = duration;
-    }
-
-    public String getReason() {
-        return reason;
-    }
-
-    public void setReason(String reason) {
-        this.reason = reason;
-    }
-
-    public String getDetails() {
-        return details;
-    }
-
-    public void setDetails(String details) {
-        this.details = details;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    // UI-friendly aliases expected by views (camel-case Id)
+    public String getLeaveId() { return leaveID; }
+    public String getStudentId() { return studentID; }
+    // String representations for table display
+    public String getStartDateStr() { return startDate == null ? "" : startDate.toString(); }
+    public String getEndDateStr() { return endDate == null ? "" : endDate.toString(); }
 }

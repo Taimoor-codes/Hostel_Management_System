@@ -1,6 +1,7 @@
 package hostel.ui;
 
 import hostel.controllers.ComplaintController;
+import hostel.util.Session;
 import hostel.domain.Complaint;
 import hostel.domain.User;
 import javafx.collections.FXCollections;
@@ -37,7 +38,7 @@ public class SubmitComplaintView {
     }
 
     private void loadComplaintData() {
-        complaintData.setAll(ComplaintController.getComplaintsByStudent(user.getUsername()));
+        complaintData.setAll(ComplaintController.getComplaintsByStudent(Session.getStudentID()));
     }
 
     private Scene createScene() {
@@ -196,7 +197,7 @@ public class SubmitComplaintView {
                 resultLabel.setText("All fields are required. Please fill them out.");
                 resultLabel.setStyle("-fx-text-fill: #e74c3c;");
             } else {
-                Complaint newComplaint = ComplaintController.submitComplaint(type, description, urgency, roomNumber, user.getUsername());
+                Complaint newComplaint = ComplaintController.submitComplaint(type, description, urgency, roomNumber, Session.getStudentID());
                 resultLabel.setText("Complaint submitted successfully! Your Complaint ID is: " + newComplaint.getComplaintId());
                 resultLabel.setStyle("-fx-text-fill: #2e7d32;");
                 loadComplaintData(); // Refresh table

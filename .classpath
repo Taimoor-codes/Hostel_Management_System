@@ -7,5 +7,6 @@
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/JavaFX21"/>
+	<classpathentry kind="lib" path="C:/javafx-sdk-21/javafx-sdk-21.0.11/lib/mssql-jdbc.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

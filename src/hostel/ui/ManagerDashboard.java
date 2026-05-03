@@ -30,11 +30,12 @@ public class ManagerDashboard {
 	private final User user;
 	private final Scene scene;
 
-	 public ManagerDashboard() {
-	        this.stage = null;
-	        this.user = null;
-	        this.scene = createScene();
-	    }
+					 public ManagerDashboard() {
+						// Minimal placeholder scene to avoid NPE if no-arg ctor is invoked by tools.
+						this.stage = null;
+						this.user = null;
+						this.scene = new Scene(new VBox(), 1100, 680);
+					}
 	 
 	public ManagerDashboard(Stage stage, User user) {
 		this.stage = stage;

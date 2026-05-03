@@ -310,4 +310,6 @@ public class AllocateRoomView {
             return session;
         }
     }
+
+    // No main method required for this UI view. Application entrypoint is in Main.java
 }

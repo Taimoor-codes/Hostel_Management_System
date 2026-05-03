@@ -20,9 +20,11 @@ public class AccountsDashboard {
     private final Scene scene;
 
     public AccountsDashboard() {
+        // Create a minimal placeholder scene for tools/reflection that may call the no-arg ctor.
+        // Avoid building the full UI with null stage/user which causes NPEs.
         this.stage = null;
         this.user = null;
-        this.scene = createScene();
+        this.scene = new Scene(new VBox(), 1100, 680);
     }
     
     public AccountsDashboard(Stage stage, User user) {

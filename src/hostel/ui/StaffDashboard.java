@@ -24,9 +24,10 @@ public class StaffDashboard {
     private final Scene scene;
 
     public StaffDashboard() {
+        // Minimal placeholder scene to avoid NPE if the no-arg constructor is called.
         this.stage = null;
         this.user = null;
-        this.scene = createScene();
+        this.scene = new Scene(new VBox(), 1100, 680);
     }
     
     public StaffDashboard(Stage stage, User user) {

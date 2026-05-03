@@ -1,6 +1,7 @@
 package hostel.ui;
 
 import hostel.controllers.RoomController;
+import hostel.util.Session;
 import hostel.domain.RoomChangeRequest;
 import hostel.domain.User;
 import javafx.collections.FXCollections;
@@ -37,9 +38,9 @@ public class RoomChangeRequestView {
     }
 
     private void loadRequestData() {
-        requestData.setAll(RoomController.getRoomChangesByStudent(user.getUsername()));
+        requestData.setAll(RoomController.getRoomChangesByStudent(Session.getStudentID()));
         if (limitLabel != null) {
-            long used = RoomController.getUsedRequestCount(user.getUsername());
+            long used = RoomController.getUsedRequestCount(Session.getStudentID());
             limitLabel.setText("You have used " + used + " of 2 allowed room changes this academic year.");
         }
     }
@@ -223,7 +224,7 @@ public class RoomChangeRequestView {
                 resultLabel.setStyle("-fx-text-fill: #e74c3c;");
             } else {
                 try {
-                    RoomController.submitRoomChangeRequest(user.getUsername(), block, type, reason);
+                    RoomController.submitRoomChangeRequest(Session.getStudentID(), block, type, reason);
                     resultLabel.setText("Room change requested successfully.");
                     resultLabel.setStyle("-fx-text-fill: #2e7d32;");
 

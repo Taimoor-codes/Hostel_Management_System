@@ -1,6 +1,8 @@
 package hostel.ui;
 
 import hostel.controllers.ComplaintController;
+import hostel.dao.StaffDAO;
+import java.util.Map;
 import hostel.domain.Complaint;
 import hostel.domain.User;
 import java.util.List;
@@ -25,7 +27,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class AssignComplaintView {
-
+	private final Map<String, String> staffMap = new StaffDAO().getAllStaffMap();
     private final Stage stage;
     private final User user;
     private final Scene scene;
@@ -139,12 +141,10 @@ public class AssignComplaintView {
         detailsCard.setPadding(new Insets(15));
         detailsCard.setStyle("-fx-background-color: #fafafa; -fx-border-color: #e0e0e0; -fx-border-radius: 8px; -fx-background-radius: 8px;");
 
-        staffBox.getItems().addAll(
-                "Ali Hassan - Plumbing",
-                "Bilal Ahmed - Electrical",
-                "Usman Khan - Cleaning",
-                "Tariq Mehmood - General"
-        );
+     // Load staff names from DB
+        staffMap.forEach((id, name) -> staffBox.getItems().add(name));
+        staffBox.setPromptText("Assign To");
+        staffBox.setStyle("-fx-background-color: #f4f4f4; -fx-background-radius: 8px;");
         staffBox.setPromptText("Assign To");
         staffBox.setStyle("-fx-background-color: #f4f4f4; -fx-background-radius: 8px;");
         // TODO: Load from StaffDAO
@@ -218,13 +218,24 @@ public class AssignComplaintView {
 
     private void assignSelected() {
         Complaint selected = table.getSelectionModel().getSelectedItem();
-        String staff = staffBox.getValue();
-        if (selected == null || staff == null) {
+        String staffName = staffBox.getValue();
+        if (selected == null || staffName == null) return;
+
+        // Get staffID from name
+        String staffID = staffMap.entrySet().stream()
+                .filter(e -> e.getValue().equals(staffName))
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(null);
+
+        if (staffID == null) {
+            messageLabel.setText("Staff not found.");
             return;
         }
-        boolean ok = ComplaintController.assignComplaint(selected.getComplaintId(), staff);
+
+        boolean ok = ComplaintController.assignComplaint(selected.getComplaintId(), staffID);
         if (ok) {
-            messageLabel.setText("Complaint assigned successfully.");
+            messageLabel.setText("Complaint assigned to " + staffName + " successfully.");
             refreshTable();
             detailsLabel.setText("Select a complaint to view details.");
         }

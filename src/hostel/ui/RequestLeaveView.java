@@ -1,6 +1,7 @@
 package hostel.ui;
 
 import hostel.controllers.LeaveController;
+import hostel.util.Session;
 import hostel.domain.LeaveRequest;
 import hostel.domain.User;
 import java.time.LocalDate;
@@ -39,7 +40,7 @@ public class RequestLeaveView {
     }
 
     private void loadLeaveData() {
-        leaveData.setAll(LeaveController.getLeavesByStudent(user.getUsername()));
+        leaveData.setAll(LeaveController.getLeavesByStudent(Session.getStudentID()));
     }
 
     private Scene createScene() {
@@ -213,7 +214,7 @@ public class RequestLeaveView {
                 resultLabel.setStyle("-fx-text-fill: #e74c3c;");
             } else {
                 long daysBetween = ChronoUnit.DAYS.between(start, end) + 1; // Inclusive duration
-                LeaveRequest newLeave = LeaveController.submitLeaveRequest(user.getUsername(), start.toString(), end.toString(), reason, details, (int)daysBetween);
+                LeaveRequest newLeave = LeaveController.submitLeaveRequest(Session.getStudentID(), start.toString(), end.toString(), reason, details, (int)daysBetween);
                 resultLabel.setText("Leave request submitted for " + daysBetween + " days. Pending approval.");
                 resultLabel.setStyle("-fx-text-fill: #2e7d32;");
 

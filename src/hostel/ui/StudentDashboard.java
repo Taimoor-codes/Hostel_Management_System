@@ -3,6 +3,7 @@ package hostel.ui;
 import hostel.controllers.BillingController;
 import hostel.controllers.ComplaintController;
 import hostel.controllers.LeaveController;
+import hostel.util.Session;
 import hostel.domain.User;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -30,9 +31,10 @@ public class StudentDashboard {
     private final Scene scene;
 
     public StudentDashboard() {
+        // Minimal placeholder scene to avoid NPE if no-arg ctor is used by reflection/tools.
         this.stage = null;
         this.user = null;
-        this.scene = createScene();
+        this.scene = new Scene(new VBox(), 1100, 680);
     }
     
     public StudentDashboard(Stage stage, User user) {
@@ -136,10 +138,10 @@ public class StudentDashboard {
     }
 
     private VBox createCenterContent() {
-        long activeComplaints = ComplaintController.getActiveComplaintCount(user.getUsername());
-        long pendingLeaves = LeaveController.getPendingLeaveCount(user.getUsername());
+        long activeComplaints = ComplaintController.getActiveComplaintCount(Session.getStudentID());
+        long pendingLeaves = LeaveController.getPendingLeaveCount(Session.getStudentID());
         // TODO: Replace with BillingDAO-backed query once persistence is integrated.
-        double outstandingAmount = BillingController.getOutstandingAmount(user.getUsername());
+        double outstandingAmount = BillingController.getOutstandingAmount(Session.getStudentID());
         
         HBox cardsBox = new HBox(20);
         cardsBox.getChildren().addAll(
@@ -155,7 +157,7 @@ public class StudentDashboard {
         VBox activityBox = new VBox(10);
         activityBox.getChildren().add(activityTitle);
 
-        List<Complaint> recentComplaints = ComplaintController.getComplaintsByStudent(user.getUsername());
+        List<Complaint> recentComplaints = ComplaintController.getComplaintsByStudent(Session.getStudentID());
         if (recentComplaints.isEmpty()) {
             Label activityPlaceholder = new Label("No recent activity to show.");
             activityPlaceholder.setStyle("-fx-text-fill: #888888;");

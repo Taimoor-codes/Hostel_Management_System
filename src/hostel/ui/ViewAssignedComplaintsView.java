@@ -235,11 +235,18 @@ public class ViewAssignedComplaintsView {
     }
 
     private void refreshTable() {
-        List<Complaint> allAssigned = ComplaintController.getAssignedComplaints();
-        List<Complaint> filtered = allAssigned;
-        if (!"All".equals(currentFilter)) {
-            filtered = allAssigned.stream().filter(c -> currentFilter.equalsIgnoreCase(c.getStatus())).collect(Collectors.toList());
+        List<Complaint> all = ComplaintController.getAllComplaints().stream()
+                .filter(c -> c.getAssignedStaffId() != null && 
+                            !c.getAssignedStaffId().trim().isEmpty())
+                .collect(Collectors.toList());
+
+        if ("All".equals(currentFilter)) {
+            complaintRows.setAll(all);
+        } else {
+            complaintRows.setAll(all.stream()
+                    .filter(c -> c.getStatus().trim()
+                                  .equalsIgnoreCase(currentFilter.trim()))
+                    .collect(Collectors.toList()));
         }
-        complaintRows.setAll(filtered);
     }
 }

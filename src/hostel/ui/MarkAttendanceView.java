@@ -182,6 +182,7 @@ public class MarkAttendanceView {
                     presentIds.add(row.getStudentId());
                 }
             }
+            AttendanceController.recordAttendance(date, mealType, presentIds);
             System.out.println("Recorded " + mealType + " attendance for " + date);
             messageLabel.setStyle("-fx-text-fill: #2e7d32;");
             messageLabel.setText("Attendance recorded for " + presentIds.size() + " students");

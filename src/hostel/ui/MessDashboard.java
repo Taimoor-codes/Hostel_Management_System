@@ -21,9 +21,10 @@ public class MessDashboard {
     private final Scene scene;
 
     public MessDashboard() {
+        // Minimal placeholder scene to avoid NPE if no-arg ctor is used by tools/reflection.
         this.stage = null;
         this.user = null;
-        this.scene = createScene();
+        this.scene = new Scene(new VBox(), 1100, 680);
     }
     
     public MessDashboard(Stage stage, User user) {
