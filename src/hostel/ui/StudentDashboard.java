@@ -53,9 +53,17 @@ public class StudentDashboard {
         root.setLeft(sidebar);
 
         BorderPane mainContent = new BorderPane();
-        mainContent.setStyle("-fx-background-color: #ffffff;");
+        mainContent.setStyle("-fx-background-color: #f8fafc;");
         mainContent.setTop(createTopBar());
         mainContent.setCenter(createCenterContent());
+
+        Label ucBadge = new Label("UC-11 \u00b7 Role-Based Dashboard");
+        ucBadge.setStyle("-fx-font-size: 10px; -fx-text-fill: #94a3b8; -fx-font-style: italic;");
+        HBox badgePane = new HBox(ucBadge);
+        badgePane.setPadding(new Insets(0,15,8,0));
+        badgePane.setAlignment(Pos.BOTTOM_RIGHT);
+
+        mainContent.setBottom(badgePane);
         root.setCenter(mainContent);
 
         return new Scene(root, 1100, 680);
@@ -63,30 +71,31 @@ public class StudentDashboard {
 
     private VBox createSidebar() {
         Label logoLabel = new Label("HMS");
-        logoLabel.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;");
+        logoLabel.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #f1f5f9;");
         Label subtitleLabel = new Label("Student Portal");
-        subtitleLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #4fc3f7;");
+        subtitleLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #c084fc;");
         VBox logoBox = new VBox(-5, logoLabel, subtitleLabel);
         logoBox.setAlignment(Pos.CENTER_LEFT);
         logoBox.setPadding(new Insets(20, 0, 20, 20));
 
         VBox navButtons = new VBox(5);
         navButtons.getChildren().addAll(
-            createNavButton("🏠 Dashboard"),
-            createNavButton("📋 Submit Complaint"),
-            createNavButton("🚪 Request Leave"),
-            createNavButton("🔄 Room Change"),
-            createNavButton("💰 Financial Statement")
+            createNavButton("\uD83C\uDFE0 Dashboard"),
+            createNavButton("\uD83D\uDCCB Submit Complaint (UC-01)"),
+            createNavButton("\uD83D\uDEAA Request Leave (UC-02)"),
+            createNavButton("\uD83D\uDD04 Room Change (UC-06)"),
+            createNavButton("\uD83D\uDCB0 Financial Statement (UC-13)")
         );
 
         VBox spacer = new VBox();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        Button logoutButton = createNavButton("🚪 Logout");
+        Button logoutButton = createNavButton("\uD83D\uDEAA Logout");
 
         VBox sidebar = new VBox(20, logoBox, navButtons, spacer, logoutButton);
-        sidebar.setPrefWidth(200);
-        sidebar.setStyle("-fx-background-color: #0d1b4b;");
+        sidebar.setMinWidth(180);
+        sidebar.setMaxWidth(320);
+        sidebar.setStyle("-fx-background-color: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);");
         sidebar.setPadding(new Insets(0, 0, 10, 0));
         return sidebar;
     }
@@ -95,25 +104,26 @@ public class StudentDashboard {
         Button button = new Button(text);
         button.setMaxWidth(Double.MAX_VALUE);
         button.setAlignment(Pos.CENTER_LEFT);
-        String defaultStyle = "-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-size: 13px;";
-        String hoverStyle = "-fx-background-color: #1a3c8f; -fx-text-fill: white; -fx-padding: 10 20; -fx-font-size: 13px;";
+        String defaultStyle = "-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-padding: 10 20; -fx-font-size: 13px;";
+        String hoverStyle = "-fx-background-color: rgba(139,92,246,0.2); -fx-text-fill: #e0e7ff; -fx-padding: 10 20; -fx-font-size: 13px;";
         button.setStyle(defaultStyle);
-        button.setOnMouseEntered(e -> button.setStyle(hoverStyle));
+        button.setOnMouseEntered(e -> button.setStyle(text.contains("Logout") ?
+            "-fx-background-color: #ef4444; -fx-text-fill: #f1f5f9; -fx-padding: 10 20; -fx-font-size: 13px;" : hoverStyle));
         button.setOnMouseExited(e -> button.setStyle(defaultStyle));
 
         button.setOnAction(e -> {
             if (text.contains("Dashboard")) {
-                stage.setScene(new StudentDashboard(stage, user).getScene());
+                NavigationManager.navigateTo("student-dashboard");
             } else if (text.contains("Submit Complaint")) {
-                stage.setScene(new SubmitComplaintView(stage, user).getScene());
+                NavigationManager.navigateTo("submit-complaint");
             } else if (text.contains("Request Leave")) {
-                stage.setScene(new RequestLeaveView(stage, user).getScene());
+                NavigationManager.navigateTo("request-leave");
             } else if (text.contains("Room Change")) {
-                stage.setScene(new RoomChangeRequestView(stage, user).getScene());
+                NavigationManager.navigateTo("room-change");
             } else if (text.contains("Financial Statement")) {
-                stage.setScene(new FinancialStatementView(stage, user).getScene());
+                NavigationManager.navigateTo("financial-statement");
             } else if (text.contains("Logout")) {
-                new Main().start(stage);
+                NavigationManager.navigateTo("login");
             }
         });
         return button;
@@ -121,19 +131,19 @@ public class StudentDashboard {
 
     private HBox createTopBar() {
         Label title = new Label("Dashboard");
-        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0d1b4b;");
+        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f0c29;");
 
         HBox spacer = new HBox();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         Label welcomeLabel = new Label("Welcome, " + user.getUsername());
-        welcomeLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #555555;");
+        welcomeLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #94a3b8;");
 
         HBox topBar = new HBox(20, title, spacer, welcomeLabel);
         topBar.setPadding(new Insets(20));
         topBar.setPrefHeight(60);
         topBar.setAlignment(Pos.CENTER_LEFT);
-        topBar.setStyle("-fx-background-color: #f5f7fa;");
+        topBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: transparent transparent #e2e8f0 transparent; -fx-border-width: 0 0 1 0;");
         return topBar;
     }
 
@@ -145,14 +155,14 @@ public class StudentDashboard {
         
         HBox cardsBox = new HBox(20);
         cardsBox.getChildren().addAll(
-            createSummaryCard("📋 Complaints", activeComplaints + " Active", "#e8f4fd", "#2e75b6"),
-            createSummaryCard("🚪 Leave Requests", pendingLeaves + " Pending", "#fff8e1", "#f39c12"),
-            createSummaryCard("💰 Outstanding Bill", "Rs. " + (int) outstandingAmount, "#fdecea", "#e74c3c"),
-            createSummaryCard("🏠 Room", "Block A - 204", "#e8f9f0", "#27ae60")
+            createSummaryCard("\uD83D\uDCCB Complaints", activeComplaints + " Active", "#fff1f2", "#ef4444"),
+            createSummaryCard("\uD83D\uDEAA Leave Requests", pendingLeaves + " Pending", "#fffbeb", "#f59e0b"),
+            createSummaryCard("\uD83D\uDCB0 Outstanding Bill", "Rs. " + (int) outstandingAmount, "#eef2ff", "#6366f1"),
+            createSummaryCard("\uD83C\uDFE0 Room", "Block A - 204", "#f0fdf4", "#10b981")
         );
 
         Label activityTitle = new Label("Recent Activity");
-        activityTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 16px;");
+        activityTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #0f0c29;");
         
         VBox activityBox = new VBox(10);
         activityBox.getChildren().add(activityTitle);
@@ -160,7 +170,7 @@ public class StudentDashboard {
         List<Complaint> recentComplaints = ComplaintController.getComplaintsByStudent(Session.getStudentID());
         if (recentComplaints.isEmpty()) {
             Label activityPlaceholder = new Label("No recent activity to show.");
-            activityPlaceholder.setStyle("-fx-text-fill: #888888;");
+            activityPlaceholder.setStyle("-fx-text-fill: #94a3b8;");
             activityBox.getChildren().add(activityPlaceholder);
         } else {
             // Show last 3
@@ -175,20 +185,20 @@ public class StudentDashboard {
     private HBox createActivityRow(Complaint complaint) {
         Circle statusDot = new Circle(5);
         switch (complaint.getStatus()) {
-            case "Submitted": statusDot.setFill(Color.ORANGE); break;
-            case "Resolved": statusDot.setFill(Color.GREEN); break;
-            default: statusDot.setFill(Color.GRAY); break;
+            case "Submitted": statusDot.setFill(Color.web("#f59e0b")); break;
+            case "Resolved": statusDot.setFill(Color.web("#10b981")); break;
+            default: statusDot.setFill(Color.web("#94a3b8")); break;
         }
 
         Label infoLabel = new Label(String.format("Complaint %s (%s) was %s.",
                 complaint.getComplaintId(), complaint.getType(), complaint.getStatus()));
-        infoLabel.setStyle("-fx-text-fill: #333;");
+        infoLabel.setStyle("-fx-text-fill: #0f0c29;");
 
         HBox spacer = new HBox();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         Label dateLabel = new Label(complaint.getTimestamp());
-        dateLabel.setStyle("-fx-text-fill: #888; -fx-font-size: 12px;");
+        dateLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px;");
 
         HBox activityRow = new HBox(10, statusDot, infoLabel, spacer, dateLabel);
         activityRow.setAlignment(Pos.CENTER_LEFT);
@@ -197,10 +207,10 @@ public class StudentDashboard {
 
     private VBox createSummaryCard(String title, String value, String bgColor, String borderColor) {
         Label titleLabel = new Label(title);
-        titleLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #555555;");
+        titleLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748b;");
 
         Label valueLabel = new Label(value);
-        valueLabel.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0d1b4b;");
+        valueLabel.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0f0c29;");
 
         VBox cardContent = new VBox(5, titleLabel, valueLabel);
         cardContent.setPadding(new Insets(20));
@@ -210,7 +220,8 @@ public class StudentDashboard {
             "-fx-background-radius: 10px;" +
             "-fx-border-color: " + borderColor + " transparent transparent transparent;" +
             "-fx-border-width: 4px;" +
-            "-fx-border-radius: 10px;" // Simplified radius for border
+            "-fx-border-radius: 10px;" +
+            "-fx-effect: dropshadow(gaussian, rgba(99,102,241,0.10), 8, 0, 0, 2);"
         );
         HBox.setHgrow(cardContent, Priority.ALWAYS);
         return cardContent;
